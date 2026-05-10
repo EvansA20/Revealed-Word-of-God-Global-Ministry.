@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "rwggm/backend/**/*.php",
+      "use": "vercel-php@0.7.3"
+    },
+    {
+      "src": "rwggm/frontend/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "rwggm/uploads/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/backend/(.*)",
+      "dest": "/rwggm/backend/$1"
+    },
+    {
+      "src": "/uploads/(.*)",
+      "dest": "/rwggm/uploads/$1"
+    },
+    {
+      "src": "/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|webp|ico|woff|woff2|ttf|eot))",
+      "dest": "/rwggm/frontend/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/rwggm/frontend/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/rwggm/frontend/$1"
+    }
+  ]
+}
